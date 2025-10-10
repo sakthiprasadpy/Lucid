@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>കർഷക മിത്രം</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;700&display=swap');
+
+        :root {
+            --primary-green: #2a9d8f;
+            --secondary-green: #264653;
+            --text-dark: #333;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1597916819322-1d119f4b7a74?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-dark);
+            background-color: #f4f4f4;
+        }
+
+        .app-container {
+            max-width: 450px;
+            margin: auto;
+            background-color: rgba(236, 240, 241, 0.8);
+            backdrop-filter: blur(5px);
+            min-height: 100vh;
+            padding-bottom: 80px; /* Space for fixed nav bar */
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+        
+        .screen {
+            padding: 20px;
+        }
+        
+        .screen-title {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--secondary-green);
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--primary-green);
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-green);
+        }
+        
+        .welcome-header {
+            text-align: center;
+            padding: 25px 15px;
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: 0 0 20px 20px;
+            margin: -20px -20px 20px -20px;
+        }
+
+        .welcome-header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        
+        .welcome-header p {
+            margin: 5px 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .weather-card {
+            text-align: center;
+            font-size: 1.4em;
+        }
+        
+        .weather-card .temp {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .news-card h3 {
+            margin-top: 0;
+            color: var(--secondary-green);
+        }
+
+        .news-card p {
+            line-height: 1.6;
+        }
+        
+        .read-more {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        
+        .profile-details p {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .profile-details strong {
+            color: var(--secondary-green);
+        }
+
+        .service-item {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: #fff;
+        }
+        
+        .service-item h4 {
+            margin: 0 0 10px 0;
+        }
+
+        .btn-directions {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-green);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            margin-top: 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .market-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        
+        .market-table th, .market-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .market-table th {
+            background-color: var(--secondary-green);
+            color: white;
+        }
+        
+        .market-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .market-table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .ai-recommendation .card {
+             border-left-color: #e67e22; /* Different color for AI card */
+        }
+        
+        .ai-recommendation .card h4 {
+            color: #e67e22;
+            font-size: 1.3em;
+        }
+        
+        .ai-recommendation .reason {
+            font-style: italic;
+            margin-top: 10px;
+            padding-left: 15px;
+            border-left: 3px solid #f1c40f;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 450px;
+            width: 100%;
+            height: 65px;
+            background-color: var(--card-bg);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+            border-radius: 20px 20px 0 0;
+            z-index: 999;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9em;
+        }
+        
+        .nav-item .icon {
+            font-size: 1.8em;
+        }
+
+        .nav-item.active {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+        
+        hr {
+            border: none;
+            border-top: 1px dashed #ccc;
+            margin: 40px 0;
+        }
+
+        /* Styles for new Crop Tracking tab */
+        .crop-card h4 {
+            margin-top: 0;
+            color: var(--secondary-green);
+            font-size: 1.2em;
+        }
+        .progress-bar-container {
+            background-color: #e0e0e0;
+            border-radius: 15px;
+            padding: 3px;
+            margin: 15px 0;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .progress-bar {
+            background-color: #4caf50;
+            color: white;
+            padding: 5px;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .task-list h5 {
+            margin-top: 20px;
+            margin-bottom: 8px;
+            color: var(--secondary-green);
+        }
+        .task-list ul {
+            list-style-type: '✅ ';
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        /* --- CHATBOT STYLES START --- */
+        .chatbot-fab {
+            position: fixed;
+            bottom: 85px; /* Above the nav bar */
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.2s ease-in-out;
+            cursor: pointer;
+        }
+
+        .chatbot-fab:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 155px;
+            right: 20px;
+            width: 90%;
+            max-width: 350px;
+            height: 500px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 999;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .chatbot-window.hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+
+        .chatbot-header {
+            background-color: var(--secondary-green);
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chatbot-header h4 { margin: 0; font-size: 1.2em; }
+        .chatbot-header button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+        
+        .chatbot-messages {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .bot-message {
+            background-color: #f1f1f1;
+            padding: 10px 15px;
+            border-radius: 15px 15px 15px 0;
+            margin-bottom: 10px;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+        
+        .chatbot-quick-replies {
+            padding: 0 20px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .quick-reply-btn {
+            background: none;
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        
+        .chatbot-input-form {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+        }
+        .chatbot-input-form input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 10px 15px;
+            margin-right: 10px;
+        }
+        .chatbot-input-form button {
+            border: none;
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+        /* --- CHATBOT STYLES END --- */
+
+
+        /* --- Media Query for Laptop/Desktop --- */
+        @media (min-width: 1024px) {
+            body {
+                display: flex;
+            }
+
+            .bottom-nav {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 90px;
+                height: 100vh;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 30px;
+                border-radius: 0;
+                transform: translateX(0);
+                box-shadow: 0 0 20px rgba(0,0,0,0.1);
+                max-width: none;
+            }
+
+            .nav-item {
+                margin-bottom: 30px;
+            }
+
+            .app-container {
+                max-width: none;
+                width: calc(100% - 90px);
+                margin: 0;
+                margin-left: 90px; /* Match sidebar width */
+                min-height: 100vh;
+                padding-bottom: 20px;
+                box-shadow: none;
+                background-color: transparent;
+            }
+
+            .screen {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .welcome-header {
+                margin-top: 0;
+            }
+
+            /* Grid layout for cards on home screen */
+            .home-content-grid {
+                display: grid;
+                grid-template-columns: 320px 1fr;
+                gap: 20px;
+                align-items: start;
+            }
+            .news-container {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+            }
+            .weather-card { margin-bottom: 20px; }
+
+            /* Grid layout for service items on profile */
+            .services-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 20px;
+            }
+            .service-item { margin-bottom: 0; }
+            
+            /* Grid layout for market info */
+            .market-content-grid {
+                display: grid;
+                grid-template-columns: 1fr 400px;
+                gap: 20px;
+                align-items: start;
+            }
+
+            /* Grid layout for crop cards */
+            .crops-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 20px;
+            }
+            .crop-card { margin-bottom: 0; }
+
+            .chatbot-fab {
+                bottom: 30px;
+                right: 40px;
+            }
+            .chatbot-window {
+                bottom: 100px;
+                right: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div id="home" class="screen">
+            <header class="welcome-header">
+                <h1>സ്വാഗതം, മനു!</h1>
+                <p>📍 സ്ഥലം: കൊച്ചി, കേരളം</p>
+            </header>
+
+            <div class="home-content-grid">
+                <div>
+                    <div class="card weather-card">
+                        <span style="font-size: 1.2em;">ഇന്നത്തെ കാലാവസ്ഥ</span>
+                        <div class="temp">☀️ 32°C</div>
+                        <div>തെളിഞ്ഞ ആകാശം</div>
+                    </div>
+                </div>
+                
+                <div class="news-container">
+                    <h2 style="color: var(--secondary-green); margin-top:0;">പ്രധാന അറിയിപ്പുകൾ</h2>
+                    <div class="card news-card">
+                        <h3>സർക്കാർ സബ്സിഡികൾ</h3>
+                        <p>പ്രധാനമന്ത്രി കിസാൻ യോജനയുടെ പുതിയ ഗഡു വിതരണം ആരംഭിച്ചു. പദ്ധതിയിൽ അംഗങ്ങളായ കർഷകർക്ക് 2000 രൂപ അക്കൗണ്ടിൽ ലഭ്യമാകും.</p>
+                        <a href="#" class="read-more">മുഴുവൻ വായിക്കുക →</a>
+                    </div>
+
+                    <div class="card news-card">
+                        <h3>വിള ഇൻഷുറൻസ്</h3>
+                        <p>കാലവർഷക്കെടുതി: വിള ഇൻഷുറൻസിനായി ഇപ്പോൾ അപേക്ഷിക്കാം. പ്രകൃതിക്ഷോഭം മൂലം വിളനാശം സംഭവിച്ചവർക്ക് നഷ്ടപരിഹാരത്തിനായി അപേക്ഷ നൽകാം.</p>
+                        <a href="#" class="read-more">മുഴുവൻ വായിക്കുക →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+        
+        <div id="crop-tracking" class="screen">
+            <h2 class="screen-title">വിള നിരീക്ഷണം 🌿</h2>
+            <div class="crops-container">
+                <div class="card crop-card">
+                    <h4>നേന്ത്ര വാഴ - തോട്ടം 1</h4>
+                    <p><strong>നട്ട തീയതി:</strong> 01-Aug-2025</p>
+                    <p><strong>വളർച്ചാ ഘട്ടം:</strong> വളർച്ചയുടെ മധ്യത്തിൽ</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 60%;">60%</div>
+                    </div>
+                    <div class="task-list">
+                        <h5>ചെയ്യാനുള്ള കാര്യങ്ങൾ:</h5>
+                        <ul>
+                            <li>അടുത്ത ജലസേചനം: 28-Sep-2025</li>
+                            <li>വളം ചേർക്കൽ: 05-Oct-2025</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card crop-card">
+                    <h4>കുരുമുളക് - തോട്ടം 2</h4>
+                    <p><strong>നട്ട തീയതി:</strong> 15-Jun-2025</p>
+                    <p><strong>വളർച്ചാ ഘട്ടം:</strong> പൂവിടുന്നു</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 85%; background-color: #e67e22;">85%</div>
+                    </div>
+                     <div class="task-list">
+                        <h5>ചെയ്യാനുള്ള കാര്യങ്ങൾ:</h5>
+                        <ul>
+                            <li>കീടനിയന്ത്രണം: 30-Sep-2025</li>
+                            <li>വിളവെടുപ്പ് പ്രതീക്ഷിക്കുന്നത്: Nov-2025</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <hr>
+
+        <div id="market" class="screen">
+            <h2 class="screen-title">വിപണി വിലകൾ 📈</h2>
+            
+            <div class="market-content-grid">
+                <div>
+                    <div class="card">
+                        <label for="product-select" style="font-weight: 700; font-size: 1.1em;">ഉൽപ്പന്നം തിരഞ്ഞെടുക്കുക:</label>
+                        <select id="product-select" style="width: 100%; padding: 10px; margin-top: 10px; border-radius: 8px; border: 1px solid #ccc;">
+                            <option value="coconut">നാളികേരം 🥥</option>
+                            <option value="pepper">കുരുമുളക്</option>
+                            <option value="banana">നേന്ത്രപ്പഴം</option>
+                        </select>
+                    </div>
+
+                    <table class="market-table">
+                        <thead>
+                            <tr>
+                                <th>മാർക്കറ്റ്</th>
+                                <th>ദൂരം</th>
+                                <th>വില (ക്വിന്റലിന്)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ചാലക്കുടി</td>
+                                <td>35 കി.മീ</td>
+                                <td>₹ 3,200</td>
+                            </tr>
+                            <tr>
+                                <td>അങ്കമാലി</td>
+                                <td>25 കി.മീ</td>
+                                <td>₹ 3,250</td>
+                            </tr>
+                            <tr>
+                                <td>എറണാകുളം</td>
+                                <td>5 കി.മീ</td>
+                                <td>₹ 3,400</td>
+                            </tr>
+                             <tr>
+                                <td>ആലുവ</td>
+                                <td>18 കി.മീ</td>
+                                <td>₹ 3,350</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="ai-recommendation">
+                    <h3 style="color: var(--secondary-green); margin-top:0;">🤖 AI ശുപാർശ</h3>
+                    <div class="card">
+                        <h4>🥇 മികച്ച തിരഞ്ഞെടുപ്പ്: എറണാകുളം മാർക്കറ്റ്</h4>
+                        <p><strong>വില:</strong> ₹ 3,400 | <strong>ദൂരം:</strong> 5 കി.മീ</p>
+                        <p class="reason">നിങ്ങളുടെ തൊട്ടടുത്തുള്ള മാർക്കറ്റിൽ ഏറ്റവും ഉയർന്ന വില ലഭിക്കുന്നു. യാത്രാച്ചെലവ് വളരെ കുറവായതിനാൽ ഏറ്റവും ലാഭകരം ഇതാണ്.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div id="profile" class="screen">
+            <h2 class="screen-title">എൻ്റെ പ്രൊഫൈൽ ✏️</h2>
+            
+            <div class="card profile-details">
+                <p><strong>പേര്:</strong> മനു കെ. ജോൺ</p>
+                <p><strong>സ്ഥലം:</strong> കളത്തിപ്പറമ്പിൽ ഹൗസ്, വൈറ്റില, കൊച്ചി</p>
+                <p><strong>ഫോൺ:</strong> +91 98XXXXXX01</p>
+            </div>
+
+            <h3 style="color: var(--secondary-green);">സമീപത്തുള്ള സേവന കേന്ദ്രങ്ങൾ</h3>
+            
+            <div class="services-container">
+                <div class="service-item">
+                    <h4>കൃഷി ഭവൻ, വൈറ്റില</h4>
+                    <p>📍 വൈറ്റില ജംഗ്ഷനിൽ നിന്ന് 2 കി.മീ</p>
+                    <p>📞 0484 2XXXXX1</p>
+                    <button class="btn-directions">🚗 വഴികാട്ടി</button>
+                </div>
+                
+                <div class="service-item">
+                    <
