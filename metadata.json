@@ -1,0 +1,6 @@
+{
+  "name": "Clean Cut",
+  "description": "Offline-first music player with live synced lyrics, automatic profanity scanning, and clean audio clip finder and exporter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
